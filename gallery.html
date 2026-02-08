@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Galeri Pernikahan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: 0.5s;
+        }
+
+        .gallery img.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Galeri Ahmad & Siti 💍</h1>
+
+<div class="gallery">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc8EsUU1Q7f1PHDSSlVEhv5wpbm0ICo9z35g&s">
+    <img src="https://i.pinimg.com/474x/e0/cf/a5/e0cfa5520decf7bd002fd82bb2fd035f.jpg">
+    <img src="https://images.pexels.com/photos/10145598/pexels-photo-10145598.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500">
+    <img src="https://images.pexels.com/photos/32266801/pexels-photo-32266801.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500">
+    <img src="https://images.pexels.com/photos/32266801/pexels-photo-32266801.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500">
+    <img src="https://images.pexels.com/photos/32266801/pexels-photo-32266801.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500">
+</div>
+
+<button class="back-btn" onclick="history.back()">⬅ Kembali</button>
+
+<script>
+    const images = document.querySelectorAll('.gallery img');
+
+    images.forEach((img, i) => {
+        setTimeout(() => {
+            img.classList.add('show');
+        }, i * 200);
+    });
+</script>
+
+</body>
+</html>

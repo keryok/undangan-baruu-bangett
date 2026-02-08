@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Undangan Pernikahan</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #fdfbfb, #ebedee);
+            text-align: center;
+            padding: 30px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h1 { color: #c0392b; }
+        h2 { margin: 15px 0; }
+
+        .timer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: #c0392b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 23%;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .gallery-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-btn:hover {
+            background: #34495e;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Undangan Pernikahan</h1>
+    <p>Dengan penuh rasa syukur kami mengundang</p>
+
+    <h2>Ahmad & Siti</h2>
+
+    <p>Minggu, 20 Februari 2026<br>Pukul 10.00 WIB</p>
+
+    <h3>Menuju Hari Bahagia</h3>
+
+    <div class="timer">
+        <div class="time-box"><span id="days">0</span>Hari</div>
+        <div class="time-box"><span id="hours">0</span>Jam</div>
+        <div class="time-box"><span id="minutes">0</span>Menit</div>
+        <div class="time-box"><span id="seconds">0</span>Detik</div>
+    </div>
+
+    <!-- BUTTON GALERI -->
+    <button class="gallery-btn" onclick="goToGallery()">
+        Lihat Galeri 💕
+    </button>
+</div>
+
+<script>
+    const weddingDate = new Date("2026-2-20 10:00:00").getTime();
+
+    setInterval(() => {
+        const now = new Date().getTime();
+        const d = weddingDate - now;
+
+        document.getElementById("days").innerText = Math.floor(d / (1000*60*60*24));
+        document.getElementById("hours").innerText = Math.floor((d % (1000*60*60*24)) / (1000*60*60));
+        document.getElementById("minutes").innerText = Math.floor((d % (1000*60*60)) / (1000*60));
+        document.getElementById("seconds").innerText = Math.floor((d % (1000*60)) / 1000);
+    }, 1000);
+
+    function goToGallery() {
+        window.location.href = "gallery.html";
+    }
+</script>
+
+</body>
+</html>
